@@ -13,7 +13,6 @@ import torch.nn as nn
 from pathlib import Path
 from typing import Optional
 
-from src.config.paths import TRAINED
 
 
 def save_checkpoint(
@@ -74,7 +73,7 @@ def load_checkpoint(
     Returns:
         Tuple of (model, optimizer, epoch, metrics)
     """
-    checkpoint = torch.load(path, map_location=device)
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
     
     model.load_state_dict(checkpoint["model_state_dict"])
     
