@@ -1,7 +1,7 @@
 experiment:
   name: 021_polyp_rfdetr
 data:
-  dataset_yaml: /content/drive/MyDrive/data_lake/03_gold/016_polyp_fast_diag_dataset/dataset.yaml
+  dataset_yaml: /content/drive/MyDrive/l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/dataset.yaml
   batch_size: 8
   imgsz: 640
 model:

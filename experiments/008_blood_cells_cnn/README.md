@@ -13,8 +13,8 @@
 
 ## Data
 
-- **Source**: `data_lake/01_bronze_medical/blood-cells/` (Kaggle dataset)
-- **Silver**: `data_lake/02_silver/blood-cells/` (cleaned, 70/15/15 split)
+- **Source**: `l1_bronze/clinical_pathology/blood_cells/` (Kaggle dataset)
+- **Silver**: `l2_silver/clinical_pathology/blood_cells/` (cleaned, 70/15/15 split)
 - **Issues fixed**: Missing NEUTROPHIL in original TRAIN split, nested folders, deduplication
 
 ## Model

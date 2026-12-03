@@ -12,7 +12,7 @@ def track_videos(cfg_path='config.yaml'):
     # In LDPolypVideo gold dataset, we have images named <video_name>_frame<id>.jpg
     # BUT wait, YOLO can track directories of images directly if they are sorted!
     # A better approach to see temporal smoothing is to run on the actual test videos in silver layer!
-    # Bronze layer: /content/drive/MyDrive/data_lake/01_bronze/LDPolypVideo/Test.rar (extracted to silver)
+    # Bronze layer: /content/drive/MyDrive/l1_bronze/clinical_endoscopy/ldpolypvideo/Test.rar (extracted to silver)
     # Let's assume user wants to track original videos or the test frames. We can use the test frames directory.
     
     # We will just track the images in the test folder directly.

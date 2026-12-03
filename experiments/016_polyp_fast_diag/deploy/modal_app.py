@@ -44,7 +44,7 @@ image = (
     )
 )
 
-MODEL_DIR = "/models/trained/polyp_detection/run/weights"
+MODEL_DIR = "/models/checkpoints/007_polyp_detection/run/weights"
 PT_WEIGHTS = os.path.join(MODEL_DIR, "best.pt")
 
 

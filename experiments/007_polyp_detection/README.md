@@ -20,10 +20,10 @@ Colonoscopy polyp detection using **YOLOv8m** fine-tuned on public datasets.
 
 1. Open `007_polyp_detection_prepare-data.ipynb` in Colab → Run All (downloads ~500MB)
 2. Open `007_polyp_detection_train.ipynb` in Colab (GPU runtime) → Run All (~1hr on T4)
-3. Results saved to `models/trained/polyp_detection/` and `data_lake/06_inference/polyp_detection/`
+3. Results saved to `models/checkpoints/007_polyp_detection/` and `ops/observability/polyp_detection/`
 
 ## Data
 
 - **Kvasir-SEG**: 1,000 colonoscopy images with segmentation masks
 - **CVC-ClinicDB**: 612 images with segmentation masks
-- **Your samples**: 17 images from `data_lake/00_landing/polyp/`
+- **Your samples**: 17 images from `l0_landing/clinical_endoscopy/`

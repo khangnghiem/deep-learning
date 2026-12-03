@@ -3,7 +3,7 @@ experiment:
   description: MobileSAM zero-shot polyp segmentation with YOLO box proposals
 data:
   dataset: polyp
-  dataset_yaml: /content/drive/MyDrive/data_lake/03_gold/016_polyp_fast_diag_dataset/dataset.yaml
+  dataset_yaml: /content/drive/MyDrive/l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/dataset.yaml
   batch_size: 1
   num_workers: 8
   imgsz: 640

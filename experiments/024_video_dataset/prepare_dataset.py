@@ -42,8 +42,8 @@ def convert_to_yolo_bbox(bbox, img_w, img_h):
 def prepare_dataset(val_split=0.2, seed=42):
     random.seed(seed)
     
-    silver_dir = SILVER.parent / '01_silver' / 'polyp' / 'ldpolypvideo'
-    gold_dir = GOLD / 'ldpolypvideo_yolo'
+    silver_dir = SILVER / 'clinical_endoscopy' / 'ldpolypvideo'
+    gold_dir = GOLD / 'clinical_endoscopy' / 'ldpolypvideo_yolo'
     
     if not silver_dir.exists():
         print(f"Error: Silver directory not found at {silver_dir}")

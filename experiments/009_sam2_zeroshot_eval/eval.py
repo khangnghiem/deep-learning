@@ -45,7 +45,7 @@ with open(coco_json_path) as f:
 if 'image_root' in cfg['data']:
     data_dir = cfg['data']['image_root']
 else:
-    data_dir = '/content/drive/MyDrive/data_lake/01_bronze_medical/polypgen'
+    data_dir = '/content/drive/MyDrive/l1_bronze/clinical_endoscopy/polypgen'
     print(f"Warning: image_root not in config, defaulting to {data_dir}")
 out_dir = "predictions"
 os.makedirs(out_dir, exist_ok=True)

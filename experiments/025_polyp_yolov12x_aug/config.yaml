@@ -1,7 +1,7 @@
 experiment:
   name: 025_polyp_yolov12x_aug
 data:
-  dataset_yaml: /content/drive/MyDrive/data_lake/03_gold/ldpolypvideo_yolo/dataset.yaml
+  dataset_yaml: /content/drive/MyDrive/l3_gold/clinical_endoscopy/ldpolypvideo_yolo/dataset.yaml
   batch_size: 16
   imgsz: 640
 model:

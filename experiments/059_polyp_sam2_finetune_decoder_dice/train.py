@@ -23,7 +23,7 @@ def yolo_to_mask(txt_path, h, w):
     return mask
 
 def main():
-    data_dir = "/content/drive/MyDrive/data_lake/03_gold/016_polyp_fast_diag_dataset/train"
+    data_dir = "/content/drive/MyDrive/l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/train"
     img_paths = sorted(glob.glob(os.path.join(data_dir, "images", "*.*")))
     label_paths = sorted(glob.glob(os.path.join(data_dir, "labels", "*.txt")))
     

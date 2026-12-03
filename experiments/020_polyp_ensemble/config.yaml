@@ -3,7 +3,7 @@ experiment:
   description: Ensemble Evaluation of RT-DETR and MobileSAM
 data:
   dataset: polyp
-  dataset_yaml: /content/drive/MyDrive/data_lake/03_gold/016_polyp_fast_diag_dataset/dataset.yaml
+  dataset_yaml: /content/drive/MyDrive/l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/dataset.yaml
 model:
   architecture: ensemble
   model1_path: /content/drive/MyDrive/models/trained/017_polyp_rtdetr/best.pt

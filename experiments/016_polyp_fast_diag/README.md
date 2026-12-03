@@ -24,7 +24,7 @@ Polyp detection and instance segmentation for colonoscopy images using YOLO11-se
 
 ```bash
 # 1. Prepare dataset (run locally or on Colab)
-python prepare_dataset.py --data-root "G:/My Drive/data_lake/01_bronze_medical" --output ./dataset
+python prepare_dataset.py --data-root "G:/My Drive/l1_bronze/clinical_endoscopy" --output ./dataset
 
 # 2. Train (on Colab with T4 GPU)
 python train.py --dataset ./dataset --output "G:/My Drive/models/trained/polyp_detection"
@@ -46,4 +46,4 @@ cd deploy && modal deploy modal_app.py
     └── requirements.txt  # Deployment dependencies
 ```
 
-> **Note**: Test sample images reside in Google Drive gold layer (`data_lake/03_gold/016_polyp_fast_diag_dataset/test_images/`) and are not committed to git.
+> **Note**: Test sample images reside in Google Drive gold layer (`l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/test_images/`) and are not committed to git.
