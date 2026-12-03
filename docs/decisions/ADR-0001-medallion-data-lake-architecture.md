@@ -1,6 +1,7 @@
 ---
 id: ADR-0001
-status: accepted
+status: superseded
+superseded-by: ADR-0003
 date: 2026-09-07
 decision-makers: [khangnghiem]
 ---
