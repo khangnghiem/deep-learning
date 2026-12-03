@@ -38,7 +38,7 @@
   - <e.g., Multi-modal captioning, end-to-end user application UI>
   - <e.g., Direct external database synchronization (handled in downstream service)>
 - **Dependencies & Assumptions:**
-  - Gold datasets pre-packaged as single tarballs in Google Drive (`data/3_gold/<modality>/<dataset>/`).
+  - Gold datasets pre-packaged as single tarballs in Google Drive (`l3_gold/<schema>/<dataset>/`).
   - Google Colab Pro+ compute available with L4/A100 GPU tiers.
   - MLflow SQLite tracking hosted in persistent Google Drive (`ops/mlflow/mlflow.db`).
 
@@ -59,9 +59,9 @@
 
 > See [Medallion Data Lake Architecture](../architecture/data_lake.md) for the full 4-tier spec, Feature Store, and lineage protocol.
 
-- **Datasets used in this Epic:** <list specific datasets and their Medallion tier paths, e.g., `data/3_gold/vision/kvasir_seg/`>
-- **Ingestion & Curation Plan:** <how new data transitions from `0_landing/` to `1_bronze/` to `2_silver/` and finally packaged as `.tar.gz` in `3_gold/`>
-- **Feature Store Inputs (if applicable):** <e.g., precomputed representations from `data/2_silver/<modality>/<dataset>/embeddings/`>
+- **Datasets used in this Epic:** <list specific datasets and their Medallion tier paths, e.g., `l3_gold/clinical_endoscopy/kvasir_seg/`>
+- **Ingestion & Curation Plan:** <how new data transitions from `l0_landing/` to `l1_bronze/` to `l2_silver/` and finally packaged as `.tar.gz` in `l3_gold/`>
+- **Feature Store Inputs (if applicable):** <e.g., precomputed representations from `l2_silver/<schema>/<dataset>/embeddings/`>
 - **Data Leakage & Split Isolation Protocol:** <group-aware splitting strategy, e.g., subject/patient/center-level isolation with zero train-val-test overlap>
 
 ---

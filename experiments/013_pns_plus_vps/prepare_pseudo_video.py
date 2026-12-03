@@ -5,8 +5,8 @@ import random
 from PIL import Image, ImageEnhance
 import numpy as np
 
-kvasir_base = r"g:\My Drive\data_lake\01_bronze_medical\kvasir-seg\Kvasir-SEG\Kvasir-SEG"
-silver_base = r"g:\My Drive\data_lake\02_silver\kvasir_pseudo_video\train"
+kvasir_base = r"g:\My Drive\l1_bronze\clinical_endoscopy\kvasir_seg\Kvasir-SEG\Kvasir-SEG"
+silver_base = r"g:\My Drive\l2_silver\clinical_endoscopy\kvasir_pseudo_video\train"
 
 images_dir = os.path.join(kvasir_base, "images")
 masks_dir = os.path.join(kvasir_base, "masks")

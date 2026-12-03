@@ -23,7 +23,7 @@ def yolo_to_mask(txt_path, h, w):
     return mask
 
 def main():
-    test_dir = "/content/drive/MyDrive/data_lake/03_gold/016_polyp_fast_diag_dataset/test"
+    test_dir = "/content/drive/MyDrive/l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/test"
     img_paths = sorted(glob.glob(os.path.join(test_dir, "images", "*.*")))
     
     yolo_model = YOLO("/content/drive/MyDrive/models/trained/025_polyp_yolov12x_aug/train/weights/best.pt")

@@ -9,8 +9,9 @@
 
 | ID | Title | Status | Date | Decision-Makers |
 |---|---|---|---|---|
-| [**`ADR-0001`**](ADR-0001-medallion-data-lake-architecture.md) | Adopt 4-Tier Medallion Architecture with Hierarchical Bronze & Offline Feature Store | `accepted` | 2026-09-07 | `@khangnghiem` |
-| [**`ADR-0002`**](ADR-0002-google-drive-three-pillar-layout.md) | Standardize Google Drive on 3-Pillars (`data`, `models`, `ops`) and Centralized `archive/` | `accepted` | 2026-09-07 | `@khangnghiem` |
+| [**`ADR-0001`**](ADR-0001-medallion-data-lake-architecture.md) | Adopt 4-Tier Medallion Architecture with Hierarchical Bronze & Offline Feature Store | `superseded` by `ADR-0003` | 2026-09-07 | `@khangnghiem` |
+| [**`ADR-0002`**](ADR-0002-google-drive-three-pillar-layout.md) | Standardize Google Drive on 3-Pillars (`data`, `models`, `ops`) and Centralized `archive/` | `superseded` by `ADR-0003` | 2026-09-07 | `@khangnghiem` |
+| [**`ADR-0003`**](ADR-0003-lakekeeper-rustfs-root-warehouses.md) | Promote Root Medallion Warehouses (`l0_landing`..`l3_gold`) for Lakekeeper & RustFS Alignment | `accepted` | 2026-12-04 | `@khangnghiem` |
 
 ---
 

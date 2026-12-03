@@ -60,7 +60,7 @@ python scripts/batch_train.py --pending
 ## 3. Data Lake Ingestion & Auditing
 
 ### `batch_download.py`
-The single unified CLI for ingesting datasets into the Medallion Data Lake (`data/1_bronze/<modality>/<dataset>/`). Integrates with Kaggle, HuggingFace, UCI, and direct URLs, and supports parallel transfers and resuming interrupted jobs.
+The single unified CLI for ingesting datasets into the Medallion Data Lake (`l1_bronze/<schema>/<dataset>/`). Integrates with Kaggle, HuggingFace, UCI, and direct URLs, and supports parallel transfers and resuming interrupted jobs.
 
 ```bash
 # List datasets available in catalog (optionally by category)

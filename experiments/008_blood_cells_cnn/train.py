@@ -34,7 +34,7 @@ from torchvision import datasets, transforms
 from tqdm import tqdm
 
 # Import shared utilities
-from src.config.paths import SILVER, TRAINED, setup_mlflow
+from src.config.paths import SILVER_CLINICAL_PATHOLOGY, TRAINED, setup_mlflow
 from src.models.medical import get_medical_resnet
 
 
@@ -101,7 +101,7 @@ def get_dataloaders(config: dict) -> tuple:
     """Create train, validation, and test DataLoaders."""
     batch_size = config["data"]["batch_size"]
     num_workers = config["data"]["num_workers"]
-    data_dir = SILVER / "blood-cells"
+    data_dir = SILVER_CLINICAL_PATHOLOGY / "blood_cells"
 
     train_transform, val_transform = get_transforms(config)
 

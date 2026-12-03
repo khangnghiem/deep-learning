@@ -34,10 +34,10 @@
 ## 3. Data Contract & Pipeline Specification
 
 ### Data Source & Partitioning
-- **Dataset Path:** `GOLD / "<category>" / "<dataset_name>"` (e.g. `GOLD / "vision" / "kvasir_seg"`)
-- **Archive on Drive:** `data/3_gold/<category>/<dataset_name>/<dataset_name>_v<X>.tar.gz`
-- **Integrity Manifest:** `data/3_gold/<category>/<dataset_name>/<dataset_name>_v<X>.manifest.json` (SHA-256 hash, split seeds)
-- **Feature Store Inputs (if applicable):** Precomputed representations from `2_silver/<category>/<dataset_name>/embeddings/*.parquet`
+- **Dataset Path:** `GOLD / "<schema>" / "<dataset_name>"` (e.g. `GOLD / "clinical_endoscopy" / "kvasir_seg"`)
+- **Archive on Drive:** `l3_gold/<schema>/<dataset_name>/<dataset_name>_v<X>.tar.gz`
+- **Integrity Manifest:** `l3_gold/<schema>/<dataset_name>/<dataset_name>_v<X>.manifest.json` (SHA-256 hash, split seeds)
+- **Feature Store Inputs (if applicable):** Precomputed representations from `l2_silver/<schema>/<dataset_name>/embeddings/*.parquet`
 - **Splits & Isolation Protocol:**
   - **Train:** <N> images / volumes
   - **Validation:** <N> images / volumes
@@ -156,7 +156,7 @@ $$\mathcal{L}_{\text{total}} = \lambda_{\text{dice}} \mathcal{L}_{\text{Dice}} +
  - **Config:** [`experiments/{NNN}_{dataset}_{model}/config.yaml`](config.yaml)
  - **Colab Launcher:** [`experiments/{NNN}_{dataset}_{model}/launch.ipynb`](launch.ipynb)
  - **Dataset Lineage Logging (`src.data.log_medallion_dataset`):**
-   - `medallion.tier`: `3_gold`
+   - `medallion.tier`: `l3_gold`
    - `medallion.category`: `<category>`
    - `medallion.dataset`: `<dataset_name>`
    - `medallion.version`: `v<X>`

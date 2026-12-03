@@ -1,7 +1,7 @@
 data:
-  coco_json: /content/drive/MyDrive/data_lake/02_silver/polyp_coco/polypgen_annotations.json
+  coco_json: /content/drive/MyDrive/l2_silver/clinical_endoscopy/polyp_coco/polypgen_annotations.json
   dataset: polypgen
-  image_root: /content/drive/MyDrive/data_lake/01_bronze_medical/polypgen
+  image_root: /content/drive/MyDrive/l1_bronze/clinical_endoscopy/polypgen
   silver: null
   gold:
     transform: gold.classification_gold
@@ -13,4 +13,4 @@ mlflow:
   experiment_name: 009_sam2_zeroshot_eval
 model:
   sam2_checkpoint: sam2_hiera_large.pt
-  yolo_checkpoint: /content/drive/MyDrive/models/trained/polyp_detection/yolov8m_run/weights/best.pt
+  yolo_checkpoint: /content/drive/MyDrive/models/checkpoints/007_polyp_detection/yolov8m_run/weights/best.pt

@@ -6,13 +6,16 @@
 
 ## 1. Top-Level Root Organization
 
-Google Drive (`khangnghiem@gmail.com`) enforces a strict root-level policy with **zero loose files** and strictly **7 purposeful top-level directories**:
+Google Drive (`khangnghiem@gmail.com`) enforces a strict root-level policy with **zero loose files** and **10 visible root directories** (plus 3 hidden tooling directories) organized by **Option A root-level Medallion warehouses** and core operational pillars:
 
 ```text
 My Drive/
-├── data/                  # PILLAR 1 — Medallion Data Lake (Strict 4 Tiers)
+├── l0_landing/            # WAREHOUSE 0 — Ephemeral raw uploads & staging (5 schemas)
+├── l1_bronze/             # WAREHOUSE 1 — Immutable raw sources (12 flat schemas)
+├── l2_silver/             # WAREHOUSE 2 — Curated annotations, masks & Feature Store
+├── l3_gold/               # WAREHOUSE 3 — Model-ready training bundles & splits
 ├── models/                # PILLAR 2 — Model Assets (checkpoints, pretrained, registry)
-├── ops/                   # PILLAR 3 — MLOps & Tracking (mlflow)
+├── ops/                   # PILLAR 3 — MLOps, mlflow/mlflow.db & MANIFEST.json
 ├── repos/                 # Cloned Git repositories for Colab execution
 ├── courses/               # Learning materials & coursework
 ├── Colab Notebooks/       # Colab auto-save directory
@@ -25,89 +28,65 @@ Hidden system directories (`.agents/`, `.secrets/`, `.vscode/`) are permitted fo
 
 ## 2. Pillar Decomposition (With Concrete Nested Files)
 
-### Pillar 1: `data/` — Medallion Data Lake
-The authoritative data layer hosting all raw datasets, features, and model-ready bundles:
+### Pillar 1: Root Medallion Warehouses (`l0_landing/` .. `l3_gold/`)
+The authoritative 3-layer (`Warehouse > Schema > Dataset`, `snake_case`) data lake topology with `ops/MANIFEST.json` as the catalog index:
 
 ```text
-My Drive/data/
-├── MANIFEST.json                              # Single source of truth catalog (SHA-256, paths, counts)
+My Drive/
+├── ops/MANIFEST.json                          # Single source of truth catalog (SHA-256, paths, counts)
 │
-├── 0_landing/                                 # Ephemeral staging buffers (raw vendor archives)
-│   ├── kaggle/
-│   │   ├── titanic/titanic.zip
-│   │   └── credit_fraud/creditcardfraud.zip
-│   ├── physionet/
-│   │   └── ptb_xl/records100.tar.gz
-│   └── zenodo/
-│       └── polypgen/polypgen2021_data.zip
+├── l0_landing/                                # Warehouse 0 — Ephemeral staging (5 schemas)
+│   ├── benchmarks_audio/
+│   ├── benchmarks_vision/
+│   ├── clinical_endoscopy/                    # Raw uploads + collaborator shared/, shared_thinh/
+│   ├── clinical_ultrasound/
+│   │   └── FETAL_PLANES_ZENODO.zip
+│   └── education/
 │
-├── 1_bronze/                                  # Immutable Raw Sources (7 Pure Modality Categories)
-│   ├── audio/
+├── l1_bronze/                                 # Warehouse 1 — Immutable Raw Sources (12 flat schemas)
+│   ├── benchmarks_audio/
 │   │   └── esc50/
-│   │       ├── SOURCE.yaml                    # URL, license, date, original checksum
-│   │       └── raw/audio/*.wav
-│   ├── tabular/
-│   │   ├── titanic/
-│   │   │   ├── SOURCE.yaml
-│   │   │   └── raw/train.csv
-│   │   └── student_performance/               # (Merged from retired 'education' category)
-│   │       ├── SOURCE.yaml
-│   │       └── raw/student-por.csv
-│   ├── text/
-│   │   └── imdb/
-│   │       ├── SOURCE.yaml
-│   │       └── raw/train.csv
-│   ├── timeseries/
-│   │   └── ecg_ptb_xl/
-│   │       ├── SOURCE.yaml
-│   │       └── raw/records100/
-│   ├── video/
-│   │   └── kinetics400/
-│   │       ├── SOURCE.yaml
-│   │       └── raw/clips/...
-│   └── vision/                                # Computer Vision (general + medical vision datasets)
-│       ├── cifar10/
-│       │   ├── SOURCE.yaml
-│       │   └── raw/batches.meta
-│       ├── coco/
-│       │   ├── SOURCE.yaml
-│       │   └── raw/train2017/...
-│       ├── kvasir_seg/                        # (domain: medical in SOURCE.yaml)
-│       │   ├── SOURCE.yaml
-│       │   └── raw/
-│       │       ├── images/cju0qkwjx3ki30801xkit505g.jpg
-│       │       └── masks/cju0qkwjx3ki30801xkit505g.png
-│       └── polypgen/
-│           ├── SOURCE.yaml
-│           └── raw/data/...
-│
-├── 2_silver/                                  # Curated Annotations, Masks & Feature Store
-│   ├── features/                              # Global Multimodal Feature Store (.parquet)
-│   │   ├── multimodal_biomarkers.parquet      # Standardized lab metrics & tabular features
-│   │   └── ecg_timeseries_windows.parquet     # Extracted rolling stats & FFT features
-│   ├── tabular/
+│   ├── benchmarks_tabular/
 │   │   └── titanic/
-│   │       └── clean_features.parquet         # Conformed types, imputed missing values
-│   └── vision/
-│       └── kvasir_seg/
-│           ├── annotations_coco.json          # Conformed COCO bounding boxes & polygons
-│           ├── masks/                         # Standardized 1-channel binary masks (.png)
-│           │   └── cju0qkwjx3ki30801xkit505g.png
-│           ├── embeddings/                    # Precomputed Foundation Model Representations
-│           │   ├── dinov2_vitb14.parquet      # 768-dim patch vectors per image_id
-│           │   └── clip_vit_b32.parquet       # 512-dim visual embeddings
-│           └── curation_report.json           # Data quality audit (dropped corrupt hashes)
+│   ├── benchmarks_text/
+│   │   └── imdb/
+│   ├── benchmarks_timeseries/
+│   │   └── ecg_ptb_xl/
+│   ├── benchmarks_vision/
+│   │   ├── cifar10/
+│   │   └── coco/
+│   ├── clinical_audio/
+│   ├── clinical_endoscopy/
+│   │   ├── kvasir_seg/
+│   │   └── polypgen/
+│   ├── clinical_pathology/
+│   │   └── blood_cells/
+│   ├── clinical_radiology/
+│   ├── clinical_tabular/
+│   ├── clinical_ultrasound/
+│   └── education/
 │
-└── 3_gold/                                    # Model-Ready Training Packages
-    ├── tabular/
+├── l2_silver/                                 # Warehouse 2 — Curated Annotations, Masks & Feature Store
+│   ├── benchmarks_tabular/
+│   ├── clinical_endoscopy/
+│   │   ├── kvasir_seg/
+│   │   │   ├── annotations_coco.json          # Conformed COCO bounding boxes & polygons
+│   │   │   ├── masks/                         # Standardized 1-channel binary masks (.png)
+│   │   │   └── embeddings/                    # Precomputed Foundation Model Representations
+│   │   └── polyp_yolo/
+│   ├── clinical_pathology/
+│   └── features/                              # Global Multimodal Feature Store (.parquet)
+│
+└── l3_gold/                                   # Warehouse 3 — Model-Ready Training Packages
+    ├── benchmarks_tabular/
     │   └── titanic/
-    │       ├── train.parquet                  # Direct columnar train split (no tar needed)
-    │       ├── val.parquet                    # Direct columnar validation split
-    │       └── titanic_v1.manifest.json       # SHA-256 digests and row split counts
-    └── vision/
-        └── kvasir_seg/
-            ├── kvasir_seg_v1.tar.gz           # Leak-free train/val/test bundle for Colab NVMe
-            └── kvasir_seg_v1.manifest.json    # SHA-256 digest, group-aware split stats
+    │       ├── train.parquet                  # Direct columnar train split
+    │       └── val.parquet                    # Direct columnar validation split
+    └── clinical_endoscopy/
+        ├── 016_polyp_fast_diag_dataset/
+        ├── ldpolypvideo_yolo/
+        ├── kvasir_seg_v1.tar.gz               # Leak-free train/val/test bundle for Colab NVMe
+        └── kvasir_seg_v1.manifest.json        # SHA-256 digest, group-aware split stats
 ```
 
 ---
@@ -152,10 +131,11 @@ My Drive/models/
 ---
 
 ### Pillar 3: `ops/` — MLOps & Tracking
-Authoritative storage for persistent experiment tracking, parameters, and metrics:
+Authoritative storage for persistent experiment tracking, catalog manifest, parameters, and metrics:
 
 ```text
 My Drive/ops/
+├── MANIFEST.json                              # Data Lake catalog index (142 Bronze datasets)
 └── mlflow/                                    # Persistent MLflow Central Store
     ├── mlflow.db                              # SQLite tracking database (runs, params, tags)
     └── mlruns/                                # MLflow artifacts storage
@@ -196,23 +176,24 @@ My Drive/archive/
 └── scripts/                                   # Deprecated standalone ingestion scripts
 ```
 
-**Retention Rule**: When retiring experiments, datasets, or documentation, never leave orphan folders in root or in `data/`. Move them into the appropriate `archive/` category.
+**Retention Rule**: When retiring experiments, datasets, or documentation, never leave orphan folders in root or in warehouse folders. Move them into the appropriate `archive/` category.
 
 ---
 
 ## 4. Environment Path Resolution Matrix
 
-All repository code accesses these Google Drive paths dynamically via [`src.config.paths`](file:///Users/khangnghiem/deep-learning/src/config/paths.py):
+All repository code accesses these Google Drive paths dynamically via [`src.config.paths`](../../src/config/paths.py):
 
 | Logical Variable | Local macOS Path (`khangnghiem`) | Google Colab Pro+ Headless Path |
 | :--- | :--- | :--- |
 | `DRIVE` | `~/Library/CloudStorage/GoogleDrive-khangnghiem@gmail.com/My Drive` | `/content/drive/MyDrive` |
-| `DATA` (`DATA_LAKE`) | `.../My Drive/data` | `/content/drive/MyDrive/data` |
-| `LANDING` | `.../My Drive/data/0_landing` | `/content/drive/MyDrive/data/0_landing` |
-| `BRONZE` | `.../My Drive/data/1_bronze` | `/content/drive/MyDrive/data/1_bronze` |
-| `SILVER` | `.../My Drive/data/2_silver` | `/content/drive/MyDrive/data/2_silver` |
-| `FEATURE_STORE` | `.../My Drive/data/2_silver/features` | `/content/drive/MyDrive/data/2_silver/features` |
-| `GOLD` | `.../My Drive/data/3_gold` | `/content/drive/MyDrive/data/3_gold` |
+| `DATA` (`DATA_LAKE`) | `.../My Drive` (Option A root) | `/content/drive/MyDrive` (Option A root) |
+| `LANDING` | `.../My Drive/l0_landing` | `/content/drive/MyDrive/l0_landing` |
+| `BRONZE` (`BRONZE_ROOT`) | `.../My Drive/l1_bronze` | `/content/drive/MyDrive/l1_bronze` |
+| `SILVER` | `.../My Drive/l2_silver` | `/content/drive/MyDrive/l2_silver` |
+| `FEATURE_STORE` | `.../My Drive/l2_silver/features` | `/content/drive/MyDrive/l2_silver/features` |
+| `GOLD` | `.../My Drive/l3_gold` | `/content/drive/MyDrive/l3_gold` |
+| `MANIFEST_PATH` | `.../My Drive/ops/MANIFEST.json` | `/content/drive/MyDrive/ops/MANIFEST.json` |
 | `CHECKPOINTS` | `.../My Drive/models/checkpoints` | `/content/drive/MyDrive/models/checkpoints` |
 | `PRETRAINED` | `.../My Drive/models/pretrained` | `/content/drive/MyDrive/models/pretrained` |
 | `MLFLOW_TRACKING_URI` | `sqlite:///.../My Drive/ops/mlflow/mlflow.db` | `sqlite:////content/drive/MyDrive/ops/mlflow/mlflow.db` |
@@ -224,7 +205,7 @@ All repository code accesses these Google Drive paths dynamically via [`src.conf
 On local macOS machines (`~/Library/CloudStorage/GoogleDrive-...`) and Google Colab (`/content/drive/MyDrive`):
 
 1. **Never Perform Recursive Directory Scans on FUSE**:
-   Calling `os.walk()` or `Path.rglob()` on large Drive folders (e.g. Bronze or Checkpoints with >50,000 files) causes FUSE to hang indefinitely due to high API round-trip latency. Always read from `data/MANIFEST.json` or query specific known dataset paths.
+   Calling `os.walk()` or `Path.rglob()` on large Drive folders (e.g. Bronze or Checkpoints with >50,000 files) causes FUSE to hang indefinitely due to high API round-trip latency. Always read from `ops/MANIFEST.json` or query specific known dataset paths.
 2. **FileProvider Asynchronous Reparenting**:
    On macOS FileProvider, directory renames executed via low-level POSIX commands (`os.rename()`) on cloud-only folders can be delayed in syncing upstream. For cloud-wide structural reorganizations, use the Google Drive Web UI or Drive API.
 3. **Multi-Account Verification**:

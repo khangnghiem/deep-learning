@@ -20,7 +20,7 @@ drive.mount('/content/drive')
 
 # 2. Unpack Gold dataset from Drive to ephemeral NVMe
 !mkdir -p /content/data
-!tar -xzf "/content/drive/MyDrive/data/3_gold/vision/kvasir_seg_v1.tar.gz" -C /content/data/
+!tar -xzf "/content/drive/MyDrive/l3_gold/clinical_endoscopy/kvasir_seg_v1.tar.gz" -C /content/data/
 
 # 3. Clone / Pull repository
 !git clone https://github.com/khangnghiem/deep-learning.git /content/deep-learning
@@ -61,11 +61,11 @@ from src.data.mlflow_tracker import log_medallion_dataset
 with mlflow.start_run(run_name="unet_resnet34_baseline"):
     # 1. Log data lake lineage
     log_medallion_dataset(
+        archive_path=gold_archive,
+        manifest_path=manifest_path,
         dataset_name="kvasir_seg",
-        category="vision",
-        gold_dir=gold_path,
-        source_bronze="1_bronze/vision/kvasir_seg",
-        split_counts={"train": 800, "val": 100, "test": 100},
+        category="clinical_endoscopy",
+        version="v1",
     )
 
     # 2. Log hyperparams & metrics

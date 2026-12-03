@@ -28,7 +28,7 @@ drive.mount('/content/drive')
 # NEVER stream loose image files over Google Drive FUSE!
 # Unpack compressed Gold bundle directly to Colab ephemeral NVMe SSD:
 mkdir -p /content/data
-tar -xzf "/content/drive/MyDrive/data/3_gold/vision/kvasir_seg_v1.tar.gz" -C /content/data/
+tar -xzf "/content/drive/MyDrive/l3_gold/clinical_endoscopy/kvasir_seg_v1.tar.gz" -C /content/data/
 ```
 
 ### Cell 3: Setup Codebase & Dependencies

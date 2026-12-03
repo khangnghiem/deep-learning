@@ -7,8 +7,8 @@ from PIL import Image
 # Use one specific case to avoid running forever locally
 target_cases = ['case15_1']
 
-landing_base = r"g:\My Drive\data_lake\00_landing\polyp\sun-seg\SUN-SEG-Annotation\TrainDataset"
-silver_base = r"g:\My Drive\data_lake\02_silver\sun_seg_vps\train"
+landing_base = r"g:\My Drive\l0_landing\clinical_endoscopy\sun-seg\SUN-SEG-Annotation\TrainDataset"
+silver_base = r"g:\My Drive\l2_silver\clinical_endoscopy\sun_seg_vps\train"
 
 os.makedirs(os.path.join(silver_base, "clips"), exist_ok=True)
 

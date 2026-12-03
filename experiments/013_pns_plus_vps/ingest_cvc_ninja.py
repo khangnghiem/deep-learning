@@ -17,9 +17,9 @@ def base64_2_mask(s):
         mask = mask[:, :, 3]
     return mask
 
-landing_dir = r"g:\My Drive\data_lake\00_landing\polyp\ds"
-bronze_dir = r"g:\My Drive\data_lake\01_bronze_medical\cvc_datasetninja"
-silver_base = r"g:\My Drive\data_lake\02_silver\cvc_pseudo_video\train"
+landing_dir = r"g:\My Drive\l0_landing\clinical_endoscopy\ds"
+bronze_dir = r"g:\My Drive\l1_bronze\clinical_endoscopy\cvc_datasetninja"
+silver_base = r"g:\My Drive\l2_silver\clinical_endoscopy\cvc_pseudo_video\train"
 
 os.makedirs(os.path.join(bronze_dir, "images"), exist_ok=True)
 os.makedirs(os.path.join(bronze_dir, "masks"), exist_ok=True)

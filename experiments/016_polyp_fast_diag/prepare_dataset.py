@@ -6,7 +6,7 @@ for Detectron2 Mask R-CNN training.
 
 Usage:
     python prepare_dataset.py \
-        --data-root "G:/My Drive/data_lake/01_bronze_medical" \
+        --data-root "G:/My Drive/l1_bronze/clinical_endoscopy" \
         --output ./dataset \
         --val-ratio 0.1 \
         --test-ratio 0.1

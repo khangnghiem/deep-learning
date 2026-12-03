@@ -20,7 +20,7 @@ def run_sahi():
         device=device
     )
     
-    test_img_paths = glob.glob('/content/drive/MyDrive/data_lake/03_gold/016_polyp_fast_diag_dataset/val/images/*.*')
+    test_img_paths = glob.glob('/content/drive/MyDrive/l3_gold/clinical_endoscopy/016_polyp_fast_diag_dataset/val/images/*.*')
     valid_exts = {'.jpg', '.jpeg', '.png'}
     test_img_paths = [img for img in test_img_paths if Path(img).suffix.lower() in valid_exts]
     

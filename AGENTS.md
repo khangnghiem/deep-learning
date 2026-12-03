@@ -54,14 +54,15 @@ This file provides guidance when working with code in this repository.
   - Individual model architectures and experiments use the **Model & Experiment Design Template** in [`docs/_template/M-design-template.md`](docs/_template/M-design-template.md).
   - **Results & Post-Mortem Protocol:** Every completed, stopped, or superseded experiment (`M-XX`) or epic (`E-XX`) MUST have its `Results & Post-Mortem` section filled out. Record actual metrics vs. baselines/targets, key findings, disproven hypotheses/surprises, and concrete follow-up actions. Never leave an experiment or epic marked "Completed" with empty post-mortem tables.
 - **Google Drive & Medallion Data Lake Rules:**
-  - Architecture specs: [`docs/architecture/data_lake.md`](docs/architecture/data_lake.md) and [`docs/architecture/drive_storage.md`](docs/architecture/drive_storage.md).
-  - Structure uses a 4-tier layout: `0_landing/`, `1_bronze/<modality>/`, `2_silver/<modality>/`, and `3_gold/<modality>/`.
-  - `1_bronze/` is partitioned strictly by 7 pure modalities (`audio`, `multimodal`, `tabular`, `text`, `timeseries`, `video`, `vision`); domains (`medical`, etc.) are tracked via metadata (`SOURCE.yaml`, `catalog.py`).
+  - Architecture specs: [`docs/architecture/data_lake.md`](docs/architecture/data_lake.md), [`docs/architecture/drive_storage.md`](docs/architecture/drive_storage.md), and [`docs/decisions/ADR-0003-lakekeeper-rustfs-root-warehouses.md`](docs/decisions/ADR-0003-lakekeeper-rustfs-root-warehouses.md).
+  - Option A 3-layer root warehouses (`Warehouse > Schema > Dataset`): `l0_landing/<schema>/`, `l1_bronze/<schema>/`, `l2_silver/<schema>/`, and `l3_gold/<schema>/` at Drive root (no `data/` wrapper).
+  - `l1_bronze/` is partitioned strictly into 12 flat `snake_case` domain+modality schemas (`clinical_audio`, `clinical_endoscopy`, `clinical_pathology`, `clinical_radiology`, `clinical_tabular`, `clinical_ultrasound`, `education`, `benchmarks_audio`, `benchmarks_tabular`, `benchmarks_text`, `benchmarks_timeseries`, `benchmarks_vision`).
   - `models/` uses a lifecycle-first layout without domain nesting: `checkpoints/{NNN}_{dataset}_{model}/` (1:1 with `experiments/`), `pretrained/{model_family}/`, and `registry/`.
   - All folder and file names MUST strictly use lowercase `snake_case`.
-  - **Feature Store:** Precomputed representations (CLIP, DINOv2, SAM embeddings) reside in Silver (`2_silver/features/` or `.../embeddings/`) as compressed `.parquet` files.
-  - **Zero Direct Streaming:** Never stream loose image files over Google Drive FUSE. Gold packages in Drive (`data/3_gold/<modality>/<dataset>/`) are compressed `.tar.gz` bundles unpacked to Colab's local `/content/` NVMe before training.
+  - **Feature Store:** Precomputed representations (CLIP, DINOv2, SAM embeddings) reside in Silver (`l2_silver/features/` or `l2_silver/<schema>/<dataset>/embeddings/`) as compressed `.parquet` files.
+  - **Zero Direct Streaming:** Never stream loose image files over Google Drive FUSE. Gold packages in Drive (`l3_gold/<schema>/<dataset>/`) are compressed `.tar.gz` bundles unpacked to Colab's local `/content/` NVMe before training.
   - **Dataset Lineage & MLflow Tracking:** Every experiment tracks data lineage via `src.data.log_medallion_dataset()` with companion `.manifest.json` recording SHA-256 digest, group-aware leakage-free protocol, and sample counts.
+  - **Single Source of Truth Catalog:** `ops/MANIFEST.json` (managed by `src/config/manifest.py`).
   - Persistent checkpoints and MLflow logs reside in Google Drive (`models/checkpoints/` and `ops/mlflow/`).
 - **Google Colab Pro+ Execution:**
   - Runbook: [`docs/runbooks/colab_training.md`](docs/runbooks/colab_training.md).
