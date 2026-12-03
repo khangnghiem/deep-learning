@@ -47,22 +47,22 @@ def get_all_bronze_datasets() -> set:
 
 
 def get_landing_datasets() -> dict:
-    """Scan landing zone and return dict of {source: {name: info}}."""
+    """Scan landing zone and return dict of {schema: {name: info}}."""
     landing_data = {}
     if not LANDING.exists():
         return landing_data
 
     archive_exts = {".zip", ".tar", ".gz", ".tgz"}
-    for source_dir in LANDING.iterdir():
-        if not source_dir.is_dir():
+    for schema_dir in LANDING.iterdir():
+        if not schema_dir.is_dir():
             continue
-        source = source_dir.name
-        landing_data[source] = {}
-        for ds_dir in source_dir.iterdir():
+        schema = schema_dir.name
+        landing_data[schema] = {}
+        for ds_dir in schema_dir.iterdir():
             if ds_dir.is_dir():
                 is_empty = not any(ds_dir.iterdir())
                 has_zip = any(f.suffix in archive_exts for f in ds_dir.glob("*"))
-                landing_data[source][ds_dir.name] = {
+                landing_data[schema][ds_dir.name] = {
                     "path": ds_dir,
                     "empty": is_empty,
                     "has_zip": has_zip,
@@ -98,7 +98,7 @@ def audit_data_lake() -> dict:
                     issues["empty_bronze"].append(d)
 
     total_landing = sum(len(d) for d in landing_data.values())
-    print(f"\n📊 Summary: {len(bronze_datasets)} bronze datasets, {total_landing} landing folders across {len(landing_data)} sources.")
+    print(f"\n📊 Summary: {len(bronze_datasets)} bronze datasets, {total_landing} landing entries across {len(landing_data)} schemas.")
 
     if issues["empty_landing"]:
         print(f"\n❌ Empty landing folders ({len(issues['empty_landing'])}):")

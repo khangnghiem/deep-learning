@@ -66,7 +66,7 @@ def create_gold_manifest(
     Args:
         archive_path: Path to the .tar.gz or split archive file.
         dataset_name: Standardized dataset identifier (e.g. 'kvasir_seg').
-        category: Domain category (e.g. 'medical', 'vision', 'audio').
+        category: Schema or domain category (e.g. 'clinical_endoscopy', 'benchmarks_vision').
         version: Dataset release version (e.g. 'v1').
         split_strategy: Partitioning method (e.g. 'patient_isolated_70_15_15').
         splits: Sample counts per split {'train': 800, 'val': 100, 'test': 100}.
@@ -162,7 +162,7 @@ def log_medallion_dataset(
     
     # 1. Structured Medallion tags
     tags = {
-        "medallion.tier": "3_gold",
+        "medallion.tier": "l3_gold",
         "medallion.category": cat,
         "medallion.dataset": ds_name,
         "medallion.version": ver,
