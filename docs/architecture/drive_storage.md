@@ -15,7 +15,7 @@ My Drive/
 ├── l2_silver/             # WAREHOUSE 2 — Curated annotations, masks & Feature Store
 ├── l3_gold/               # WAREHOUSE 3 — Model-ready training bundles & splits
 ├── models/                # PILLAR 2 — Model Assets (checkpoints, pretrained, registry)
-├── ops/                   # PILLAR 3 — MLOps, mlflow/mlflow.db & MANIFEST.json
+├── ops/                   # PILLAR 3 — MLOps, portable mlflow/{exports,backups} & MANIFEST.json
 ├── repos/                 # Cloned Git repositories for Colab execution
 ├── courses/               # Learning materials & coursework
 ├── Colab Notebooks/       # Colab auto-save directory
@@ -122,32 +122,40 @@ My Drive/models/
 │   └── yolo/
 │       └── yolov8x-seg.pt                     # Pretrained YOLO segmentation weights
 │
-└── registry/                                  # Production-Ready Exported Models
-    ├── cifar10_cnn_v1.torchscript.pt          # JIT-compiled TorchScript graph
-    ├── kvasir_unet_v1.onnx                    # Exported ONNX graph with dynamic axes
-    └── polyp_sam2_trt.engine                  # TensorRT optimized inference engine
+└── registry/                                  # Authoritative Cross-Computer Model Registry
+    ├── INDEX.json                             # Auto-generated catalog + aliases (@champion, @challenger)
+    └── <task>/                                # polyp/, ultrasound/, radiology/
+        └── <model_id>/                        # e.g. polyp-rtdetr-r18/, polyp-yolov12s/
+            └── <version>/                     # Immutable release bundle (e.g. 1.0.0-rc1/, 1.0.0/)
+                ├── model-fp16.onnx            # Exported ONNX graph for Fast-Diag
+                ├── best.pt                    # Optional PyTorch checkpoint for re-export
+                ├── manifest.json              # Fast-Diag runtime contract (input_shape, decoder, stage, sha256)
+                ├── eval_report.json           # Holdout metrics + size-stratified recall + ECE
+                ├── model-card.md              # Clinical Model Card (SG-01)
+                └── mlflow_provenance.json     # Link to delta MLflow (run_id, iceberg_snapshot_id, git_sha)
 ```
 
 ---
 
-### Pillar 3: `ops/` — MLOps & Tracking
-Authoritative storage for persistent experiment tracking, catalog manifest, parameters, and metrics:
+### Pillar 3: `ops/` — MLOps, Catalog & Portable MLflow Archive
+
+> **Architecture Decision (`delta` multi-computer training):** Live MLflow `3.18.0` tracking runs inside **`delta`** (`PostgreSQL 17` + `RustFS S3`, `http://127.0.0.1:5000` / `mlflow.mlops.svc.cluster.local:5000`). Google Drive **never** hosts a live `mlflow.db` SQLite file or raw `mlruns/` FileStore across computers (avoids SQLite sync corruption and Drive API quota exhaustion from thousands of tiny metric files).
+
+Instead, `My Drive/ops/mlflow/` holds compact, append-only portable snapshots and PostgreSQL backups pushed from `delta` via `rclone`:
 
 ```text
 My Drive/ops/
-├── MANIFEST.json                              # Data Lake catalog index (142 Bronze datasets)
-└── mlflow/                                    # Persistent MLflow Central Store
-    ├── mlflow.db                              # SQLite tracking database (runs, params, tags)
-    └── mlruns/                                # MLflow artifacts storage
-        ├── 0/                                 # Default experiment ID
-        │   └── meta.yaml
-        └── 1/                                 # Dedicated project experiment ID
-            ├── <run_id_hash>/
-            │   ├── artifacts/                 # Saved confusion matrices, ROC curves, configs
-            │   ├── metrics/                   # Epoch loss, Dice, mIoU logs
-            │   ├── params/                    # Learning rate, batch size, optimizer
-            │   └── tags/                      # Medallion SHA-256 lineage tags
-            └── meta.yaml
+├── MANIFEST.json                              # Data Lake catalog index
+└── mlflow/                                    # Portable MLflow Sync (NO live mlflow.db, NO mlruns/)
+    ├── README.md                              # Portable archive contract & rclone sync commands
+    ├── exports/                               # Compact per-run snapshots from delta MLflow
+    │   └── <experiment_name>/                 # e.g. polyp-detection/
+    │       └── <YYYYMMDD>_<run_name>_<run8>/
+    │           ├── run.json                   # Params, summary metrics, tags, Iceberg snapshot lineage
+    │           ├── metrics.parquet            # Epoch-by-epoch curves (1 columnar file per run)
+    │           └── plots/                     # Self-contained Plotly HTML curves (training_curves.html)
+    └── backups/                               # Periodic compressed Postgres dumps from delta
+        └── mlflow_pg_<YYYYMMDD>.sql.gz        # Disaster recovery for delta PostgreSQL `mlflow` DB
 ```
 
 ---
@@ -165,8 +173,10 @@ My Drive/archive/
 ├── docs/                                      # Deprecated project specs and certificates
 │   ├── fast_diag_specs_2025/
 │   └── certificates/
-├── ops/                                       # Deprecated tracking dumps & legacy runs
-│   └── mlruns_legacy_2025/
+├── ops_archive/                               # Deprecated tracking dumps, legacy HPO & telemetry
+│   ├── mlflow_legacy_colab/                   # Moved legacy Colab ops/mlflow/{mlruns,artifacts}
+│   ├── observability/
+│   └── tuning_legacy/                         # Moved legacy Colab HPO ops/tuning/016_polyp_tune*
 ├── personal_office/                           # Standalone Google Workspace documents
 │   ├── gdocs/                                 # Old .gdoc narrative reports
 │   ├── gsheet/                                # Old .gsheet budget and inventory tables
@@ -196,11 +206,32 @@ All repository code accesses these Google Drive paths dynamically via [`src.conf
 | `MANIFEST_PATH` | `.../My Drive/ops/MANIFEST.json` | `/content/drive/MyDrive/ops/MANIFEST.json` |
 | `CHECKPOINTS` | `.../My Drive/models/checkpoints` | `/content/drive/MyDrive/models/checkpoints` |
 | `PRETRAINED` | `.../My Drive/models/pretrained` | `/content/drive/MyDrive/models/pretrained` |
-| `MLFLOW_TRACKING_URI` | `sqlite:///.../My Drive/ops/mlflow/mlflow.db` | `sqlite:////content/drive/MyDrive/ops/mlflow/mlflow.db` |
+| `REGISTRY` | `.../My Drive/models/registry` | `/content/drive/MyDrive/models/registry` (or `rclone` `gdrive:models/registry`) |
+| `MLFLOW_EXPORTS` | `.../My Drive/ops/mlflow/exports` | `gdrive:ops/mlflow/exports` via `rclone` |
+| `MLFLOW_BACKUPS` | `.../My Drive/ops/mlflow/backups` | `gdrive:ops/mlflow/backups` via `rclone` |
+| `MLFLOW_TRACKING_URI` | `http://127.0.0.1:5000` (`delta` server — never SQLite on Drive FUSE) | `http://mlflow.mlops.svc.cluster.local:5000` (in-cluster `delta`) |
 
 ---
 
-## 5. Google Drive FUSE Mount Rules & Gotchas
+## 5. Google Drive Sync & FUSE Rules (`delta` ↔ macOS)
+
+For headless Linux/WSL2 **`delta`** training hosts (no Google Drive Desktop FUSE mount):
+
+```bash
+# Stage evaluated ONNX release + mlflow_provenance.json + updated INDEX.json
+rclone copy /tmp/staged/models_registry/ \
+  gdrive:models/registry/ --transfers=4 --checksum
+
+# Push compact per-run MLflow snapshot (run.json, metrics.parquet, plots/)
+rclone copy /tmp/mlflow_exports/<experiment_name>/ \
+  gdrive:ops/mlflow/exports/<experiment_name>/ --transfers=4 --checksum
+
+# Push compressed PostgreSQL MLflow backup
+kubectl exec -n catalog sts/postgres -- \
+  pg_dump -U mlflow mlflow | gzip > /tmp/mlflow_pg_$(date +%Y%m%d).sql.gz
+rclone copy /tmp/mlflow_pg_$(date +%Y%m%d).sql.gz \
+  gdrive:ops/mlflow/backups/ --checksum
+```
 
 On local macOS machines (`~/Library/CloudStorage/GoogleDrive-...`) and Google Colab (`/content/drive/MyDrive`):
 
